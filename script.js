@@ -66,14 +66,14 @@ document.querySelectorAll('[data-journey-panel]').forEach((panel) => {
   const heading = panel.querySelector('[data-journey-heading]');
   const copy = panel.querySelector('[data-journey-copy]');
 
-  panel.querySelectorAll('[data-stage]').forEach((step) => {
+  panel.querySelectorAll('[data-stage-image]').forEach((step) => {
     step.addEventListener('click', () => {
       image.src = step.dataset.stageImage;
       image.alt = step.dataset.stageAlt;
       tag.textContent = step.dataset.stageTag;
       heading.textContent = step.dataset.stageHeading;
       copy.textContent = step.dataset.stageCopy;
-      panel.querySelectorAll('[data-stage]').forEach((item) => {
+      panel.querySelectorAll('[data-stage-image]').forEach((item) => {
         const active = item === step;
         item.classList.toggle('is-current', active);
         item.setAttribute('aria-pressed', String(active));
