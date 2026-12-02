@@ -45,3 +45,40 @@ if (specialtyDialog) {
     if (event.target === specialtyDialog) specialtyDialog.close();
   });
 }
+
+document.querySelectorAll('[data-journey-tab]').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const selected = tab.dataset.journeyTab;
+    document.querySelectorAll('[data-journey-tab]').forEach((item) => {
+      const active = item === tab;
+      item.classList.toggle('active-button', active);
+      item.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('[data-journey-panel]').forEach((panel) => {
+      panel.hidden = panel.dataset.journeyPanel !== selected;
+    });
+  });
+});
+
+document.querySelectorAll('[data-journey-panel]').forEach((panel) => {
+  const image = panel.querySelector('[data-journey-image]');
+  const tag = panel.querySelector('[data-journey-tag]');
+  const heading = panel.querySelector('[data-journey-heading]');
+  const copy = panel.querySelector('[data-journey-copy]');
+
+  panel.querySelectorAll('[data-stage]').forEach((step) => {
+    step.addEventListener('click', () => {
+      image.src = step.dataset.stageImage;
+      image.alt = step.dataset.stageAlt;
+      tag.textContent = step.dataset.stageTag;
+      heading.textContent = step.dataset.stageHeading;
+      copy.textContent = step.dataset.stageCopy;
+      panel.querySelectorAll('[data-stage]').forEach((item) => {
+        const active = item === step;
+        item.classList.toggle('is-current', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+});
+
