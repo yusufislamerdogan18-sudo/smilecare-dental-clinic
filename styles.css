@@ -39,3 +39,7 @@
 .leaflet-control-attribution{font-size:10px!important}
 @media(max-width:850px){.branch-list{grid-template-columns:repeat(2,minmax(0,1fr))}.branches-section{padding:22px}}
 @media(max-width:620px){.branches-section{padding:18px 14px}.branches-heading{align-items:flex-start;flex-direction:column;gap:8px}.branches-heading h2{font-size:22px}.branch-map{height:320px}.branch-list{grid-template-columns:1fr 1fr;gap:8px}.branch-card{padding:12px 10px}.branch-card h3{font-size:12px}.branch-card p{font-size:10px}.branch-map-note{font-size:9px}}
+
+/* Always-visible branch names beside map markers */
+.branch-map-label{border:0!important;border-radius:4px!important;padding:4px 7px!important;background:var(--navy)!important;color:#fff!important;font:700 10px var(--font-body)!important;box-shadow:0 3px 10px #153b5940!important;white-space:nowrap!important}
+.leaflet-tooltip-top.branch-map-label::before{border-top-color:var(--navy)!important}
