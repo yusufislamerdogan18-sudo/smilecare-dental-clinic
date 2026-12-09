@@ -104,6 +104,7 @@ if (branchMapElement && window.L) {
   const markers = new Map();
   branches.forEach((branch) => {
     const marker = L.marker(branch.coords).addTo(map);
+    marker.bindTooltip(branch.name, { permanent: true, direction: 'top', offset: [0, -28], className: 'branch-map-label' });
     marker.bindPopup('<strong>SmileCare ' + branch.name + '</strong><br>Istanbul branch<br><a href="https://www.openstreetmap.org/?mlat=' + branch.coords[0] + '&mlon=' + branch.coords[1] + '#map=15/' + branch.coords[0] + '/' + branch.coords[1] + '" target="_blank" rel="noopener">Open directions</a>');
     markers.set(branch.id, marker);
   });
