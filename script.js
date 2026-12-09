@@ -82,3 +82,38 @@ document.querySelectorAll('[data-journey-panel]').forEach((panel) => {
   });
 });
 
+
+
+const branchMapElement = document.querySelector('#branch-map');
+if (branchMapElement && window.L) {
+  const branches = [
+    { id: 'kartal', name: 'Kartal', coords: [40.8885, 29.1857] },
+    { id: 'umraniye', name: 'Ümraniye', coords: [41.0164, 29.1248] },
+    { id: 'mecidiyekoy', name: 'Mecidiyeköy', coords: [41.0674, 28.9942] },
+    { id: 'zeytinburnu', name: 'Zeytinburnu', coords: [40.9943, 28.9047] },
+    { id: 'esenler', name: 'Esenler', coords: [41.0437, 28.8764] },
+    { id: 'altunizade', name: 'Altunizade', coords: [41.0265, 29.0444] }
+  ];
+
+  const map = L.map(branchMapElement).setView([41.012, 29.025], 10);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+  }).addTo(map);
+
+  const markers = new Map();
+  branches.forEach((branch) => {
+    const marker = L.marker(branch.coords).addTo(map);
+    marker.bindPopup('<strong>SmileCare ' + branch.name + '</strong><br>Istanbul branch<br><a href="https://www.openstreetmap.org/?mlat=' + branch.coords[0] + '&mlon=' + branch.coords[1] + '#map=15/' + branch.coords[0] + '/' + branch.coords[1] + '" target="_blank" rel="noopener">Open directions</a>');
+    markers.set(branch.id, marker);
+  });
+
+  document.querySelectorAll('[data-branch-focus]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const marker = markers.get(button.dataset.branchFocus);
+      if (!marker) return;
+      map.flyTo(marker.getLatLng(), 14);
+      marker.openPopup();
+    });
+  });
+}
